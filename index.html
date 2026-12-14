@@ -343,8 +343,8 @@
         box-shadow:
           0 0 0 5px rgba(255, 250, 240, 0.9),
           0 10px 24px rgba(90, 60, 20, 0.22);
-        background-size:cover;
-        background-position:center 20%;
+        background-size: cover;
+        background-position: center 20%;
         background-repeat: no-repeat;
       }
       .rv {
@@ -379,7 +379,7 @@
       .names {
         margin: 6px 0 10px;
         font-size: clamp(54px, 16vw, 80px);
-        line-height: 0.95;
+        line-height: 1.35;
         background: linear-gradient(
           100deg,
           #8a6a31 25%,
@@ -485,6 +485,24 @@
         font-size: clamp(34px, 10vw, 44px);
         color: var(--gold-d);
       }
+      #mute {
+        position: fixed;
+        right: max(14px, env(safe-area-inset-right));
+        bottom: max(14px, env(safe-area-inset-bottom));
+        z-index: 70;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        background: rgba(255, 250, 240, 0.92);
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(90, 60, 20, 0.25);
+      }
+      #mute:focus-visible {
+        outline: 3px solid var(--gold-d);
+        outline-offset: 3px;
+      }
       @media (prefers-reduced-motion: reduce) {
         * {
           animation: none !important;
@@ -503,7 +521,8 @@
   </head>
   <body class="lock">
     <div id="dust" aria-hidden="true"></div>
-
+    <audio id="song" src="audio/song.mp3" loop preload="auto"></audio>
+    <button id="mute" aria-label="Mute or unmute music" hidden>🔊</button>
     <div id="cover">
       <div class="card">
         <div class="half hl"><i class="i4"></i></div>
@@ -525,7 +544,7 @@
             class="names script rv"
             style="--d: 0.5s; font-size: clamp(46px, 13vw, 64px)"
           >
-            Ramandeep<br />&amp; Jaskirat
+            Jaskirat &amp;<br /> Ramandeep
           </div>
           <div
             class="couple i7 rv"
@@ -563,24 +582,6 @@
           <p class="fine rv" style="--d: 0.15s">of our beloved families</p>
           <div class="line"></div>
 
-          <p class="fine rv" style="--d: 0.3s">The bride</p>
-          <div
-            class="script rv"
-            style="
-              --d: 0.4s;
-              font-size: 42px;
-              line-height: 1.1;
-              color: var(--gold-d);
-            "
-          >
-            Ramandeep Kaur
-          </div>
-          <p class="fine rv" style="--d: 0.5s; margin-top: 6px">daughter of</p>
-          <p class="fam rv" style="--d: 0.6s">S. Harpal Singh</p>
-          <p class="fam rv" style="--d: 0.7s">&amp; Sdn. Bhupinder Kaur</p>
-
-          <div class="line"></div>
-
           <p class="fine rv" style="--d: 0.3s">The groom</p>
           <div
             class="script rv"
@@ -596,6 +597,25 @@
           <p class="fine rv" style="--d: 0.5s; margin-top: 6px">son of</p>
           <p class="fam rv" style="--d: 0.6s">S. Jagjeet Singh</p>
           <p class="fam rv" style="--d: 0.7s">&amp; Sdn. Paramjeet Kaur</p>
+
+          <div class="line"></div>
+
+          <p class="fine rv" style="--d: 0.3s">The bride</p>
+          <div
+            class="script rv"
+            style="
+              --d: 0.4s;
+              font-size: 42px;
+              line-height: 1.1;
+              color: var(--gold-d);
+            "
+          >
+            Ramandeep Kaur
+          </div>
+          <p class="fine rv" style="--d: 0.5s; margin-top: 6px">daughter of</p>
+          <p class="fam rv" style="--d: 0.6s">S. Harpal Singh</p>
+          <p class="fam rv" style="--d: 0.7s">&amp; Sdn. Bhupinder Kaur</p>
+          
         </div>
       </section>
 
@@ -614,7 +634,7 @@
           <a
             class="btn rv"
             style="--d: 0.6s"
-            href="https://maps.google.com/?q=PKT+G-30+Sector+3+Rohini+Delhi+110085"
+            href="https://maps.app.goo.gl/5t4rBFqhYSi2dJnk8"
             target="_blank"
             rel="noopener"
             >Get directions</a
@@ -646,24 +666,84 @@
           <a
             class="btn rv"
             style="--d: 0.8s"
-            href="https://maps.google.com/?q=GV94%2BJ7Q+Sirsa+Rania+Rd+Haryana+125076"
+            href="https://maps.app.goo.gl/EV8iNG1XjpTXEgTX8"
             target="_blank"
             rel="noopener"
             >Get directions</a
           >
-          <div class="sign script rv">With love, Ramandeep &amp; Jaskirat</div>
+          <div class="sign script rv">With love, Jaskirat &amp; Ramandeep</div>
         </div>
       </section>
     </main>
 
     <script>
+      // var cover = document.getElementById("cover"),
+      //   reduce = matchMedia("(prefers-reduced-motion:reduce)").matches,
+      //   opened = false;
+      // function openIt() {
+      //   if (opened) return;
+      //   opened = true;
+      //   cover.classList.add("open");
+      //   setTimeout(function () {
+      //     document.body.classList.remove("lock");
+      //     window.scrollTo(0, 0);
+      //     var io = new IntersectionObserver(
+      //       function (es) {
+      //         es.forEach(function (e) {
+      //           if (e.isIntersecting) {
+      //             e.target.classList.add("on");
+      //             io.unobserve(e.target);
+      //           }
+      //         });
+      //       },
+      //       { threshold: 0.25 },
+      //     );
+      //     document.querySelectorAll(".rv,.line").forEach(function (el) {
+      //       io.observe(el);
+      //     });
+      //   }, 1500);
+      // }
+
       var cover = document.getElementById("cover"),
         reduce = matchMedia("(prefers-reduced-motion:reduce)").matches,
-        opened = false;
+        opened = false,
+        song = document.getElementById("song"),
+        mute = document.getElementById("mute");
+
+      function startSong() {
+        song.volume = 0;
+        var p = song.play();
+        if (p && p.catch) p.catch(function () {});
+        mute.hidden = false;
+
+        // fade the music in gently
+        var v = 0,
+          fade = setInterval(function () {
+            v = Math.min(0.7, v + 0.05);
+            song.volume = v;
+            if (v >= 0.7) clearInterval(fade);
+          }, 200);
+      }
+
+      mute.addEventListener("click", function (e) {
+        e.stopPropagation();
+        song.muted = !song.muted;
+        mute.textContent = song.muted ? "🔇" : "🔊";
+      });
+
+      // pause when the guest leaves the tab, resume when they return
+      document.addEventListener("visibilitychange", function () {
+        if (!opened || song.muted) return;
+        if (document.hidden) song.pause();
+        else song.play().catch(function () {});
+      });
+
       function openIt() {
         if (opened) return;
         opened = true;
         cover.classList.add("open");
+        startSong();
+
         setTimeout(function () {
           document.body.classList.remove("lock");
           window.scrollTo(0, 0);
@@ -683,6 +763,7 @@
           });
         }, 1500);
       }
+
       cover.addEventListener("click", openIt);
       var bgs = [].slice.call(document.querySelectorAll(".sec .bg"));
       function par() {

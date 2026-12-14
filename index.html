@@ -324,7 +324,7 @@
         padding: 0 13% 60px;
       }
       .s1 .in {
-        padding-top: max(22svh,80px);
+        padding-top: max(22svh, 80px);
       }
       .s2 .in,
       .s3 .in,
@@ -333,6 +333,9 @@
       }
       .s5 .in {
         padding-top: max(16svh, 80px);
+      }
+      .s6 .in {
+        padding-top: max(20svh, 90px);
       }
       .couple {
         width: 120px;
@@ -484,7 +487,14 @@
         margin-top: 9%;
         font-size: clamp(34px, 10vw, 44px);
         color: var(--gold-d);
+        /* text-shadow: 0 0 10px rgba(255, 250, 240, 0.95), 0 0 22px rgba(255, 250, 240, 0.8); */
+        text-shadow:
+          0 0 4px rgba(255, 255, 255, 1),
+          0 0 10px rgba(255, 255, 255, 1),
+          0 0 20px rgba(255, 250, 240, 0.95),
+          0 0 36px rgba(255, 250, 240, 0.85);
       }
+      
       #mute {
         position: fixed;
         right: max(14px, env(safe-area-inset-right));
@@ -544,7 +554,8 @@
             class="names script rv"
             style="--d: 0.5s; font-size: clamp(46px, 13vw, 64px)"
           >
-            Jaskirat &amp;<br /> Ramandeep
+            Jaskirat &amp;<br />
+            Ramandeep
           </div>
           <div
             class="couple i7 rv"
@@ -615,7 +626,6 @@
           <p class="fine rv" style="--d: 0.5s; margin-top: 6px">daughter of</p>
           <p class="fam rv" style="--d: 0.6s">S. Harpal Singh</p>
           <p class="fam rv" style="--d: 0.7s">&amp; Sdn. Bhupinder Kaur</p>
-          
         </div>
       </section>
 
@@ -671,6 +681,53 @@
             rel="noopener"
             >Get directions</a
           >
+          <!-- <div class="sign script rv">With love, Jaskirat &amp; Ramandeep</div> -->
+        </div>
+      </section>
+
+      <!-- PAGE 6: Reception -->
+      <section class="sec s6">
+        <div class="bg i1"></div>
+        <div class="in">
+          <p class="fine rv" style="--d: 0.1s">Together with their families</p>
+          <h2 class="script rv" style="--d: 0.2s">Reception</h2>
+          <p class="fine rv" style="--d: 0.3s">
+            request the pleasure of your company at the reception of
+          </p>
+          <div
+            class="script rv"
+            style="
+              --d: 0.4s;
+              font-size: 40px;
+              line-height: 1.2;
+              color: var(--gold-d);
+            "
+          >
+            Jaskirat &amp; Ramandeep
+          </div>
+          <div class="line"></div>
+
+          <!-- CHANGE: day and date -->
+          <p class="date rv" style="--d: 0.5s">Monday<br />01 February  2027</p>
+          <!-- CHANGE: time -->
+          <p class="fine rv" style="--d: 0.6s">Evening, 7:00 PM onwards</p>
+
+          <!-- CHANGE: venue name and address -->
+          <p class="fam rv" style="--d: 0.7s; margin-top: 14px">The Oliver Suites</p>
+          <p class="rv" style="--d: 0.8s">
+            D-10, Main Rohtak Rd, Peera Garhi<br />Udyod Nagar, Delhi - 110041
+          </p>
+
+          <!-- CHANGE: paste your Google Maps share link -->
+          <a
+            class="btn rv"
+            style="--d: 0.9s"
+            href="https://maps.app.goo.gl/rnaXgzgCBDUM7rX98"
+            target="_blank"
+            rel="noopener"
+            >Get directions</a
+          >
+
           <div class="sign script rv">With love, Jaskirat &amp; Ramandeep</div>
         </div>
       </section>
